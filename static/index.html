@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIRO AI — Team Operations</title>
+<meta name="description" content="KIRO AI: channel-scoped memory, tasks and an AI assistant for team operations.">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<!-- ============ SIGN IN ============ -->
+<main id="authView" class="auth hidden">
+  <div class="auth-card">
+    <div class="brand"><div class="logo">K</div><div><b>KIRO AI</b><small>TEAM OPERATIONS</small></div></div>
+    <h1>Sign in</h1>
+    <p class="auth-sub">Channel-scoped memory, tasks and an AI assistant for your team.</p>
+    <form id="loginForm" class="auth-form">
+      <label>Email<input id="loginEmail" type="email" autocomplete="username" required></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <button id="loginBtn" class="primary">Sign in</button>
+    </form>
+    <div id="demoBox" class="demo-box hidden">
+      <span class="or">or explore without an account</span>
+      <div class="demo-buttons">
+        <button class="ghost" data-action="demo" data-role="member">Try demo as Member</button>
+        <button class="ghost" data-action="demo" data-role="admin">Try demo as Admin</button>
+      </div>
+      <small>The Member cannot see <b>#support-leads</b>; the Admin can. Compare the two.</small>
+    </div>
+    <form id="signupForm" class="auth-form hidden">
+      <span class="or">create an account</span>
+      <label>Name<input id="signupName" autocomplete="name" required maxlength="120"></label>
+      <label>Email<input id="signupEmail" type="email" autocomplete="email" required></label>
+      <label>Password (8+ characters)<input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="ghost">Create account</button>
+    </form>
+    <p id="authError" class="form-error" role="alert"></p>
+    <p id="aiModeAuth" class="auth-foot"></p>
+  </div>
+</main>
+
+<!-- ============ APP ============ -->
+<div id="appView" class="app hidden">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">K</div><div><b>KIRO AI</b><small>TEAM OPERATIONS</small></div></div>
+  <div class="workspace"><span class="dot"></span> Kiro Workspace</div>
+  <p class="nav-label">WORKSPACE</p>
+  <button class="nav active" data-page="overview">◫ <span>Overview</span></button>
+  <button class="nav" data-page="assistant">✳ <span>AI Assistant</span></button>
+  <button class="nav" data-page="tasks">▤ <span>Tasks &amp; tracking</span></button>
+  <button class="nav" data-page="memory">◉ <span>Channel memory</span></button>
+  <p class="nav-label">INSIGHTS</p>
+  <button class="nav" data-page="reports">▥ <span>Weekly reports</span></button>
+  <div id="adminNav" class="hidden">
+    <p class="nav-label">ADMINISTRATION</p>
+    <button class="nav" data-page="admin">⚙ <span>Admin</span></button>
+  </div>
+  <div class="side-bottom"><div class="avatar" id="userAvatar">K</div><div><b id="userName">User</b><small id="userRole">member</small></div>
+    <button class="signout" data-action="logout" title="Sign out" aria-label="Sign out">⎋</button></div>
+</aside>
+<main class="main">
+<header><div><div class="eyebrow">WORKSPACE / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">Workspace overview</h1><p id="pageSub">Your team's work, context, and priorities in one place.</p></div>
+  <div class="header-right"><span class="status"><i></i> <span id="aiModeHeader">Demo mode</span></span><div class="avatar" id="userAvatar2">K</div></div></header>
+
+<section id="overview" class="page">
+  <div class="welcome"><div><span class="tag">AI WORKSPACE</span><h2>Good work starts with<br><em>shared context.</em></h2><p>KIRO helps your team stay aligned, unblock work, and turn conversations into action.</p></div><div class="orb">✳</div></div>
+  <div class="stats">
+    <div class="stat"><span>OPEN TASKS</span><strong id="openTasks">0</strong><small>Tasks not marked done</small></div>
+    <div class="stat"><span>OVERDUE</span><strong id="overdue">0</strong><small>Needs attention</small></div>
+    <div class="stat"><span>CHANNEL MEMORIES</span><strong id="memories">0</strong><small>Across your channels</small></div>
+    <div class="stat"><span>MESSAGES</span><strong id="messages">0</strong><small>Assistant conversations</small></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>Priority tasks</h3><p>Open work across your channels.</p></div><button class="text-btn" data-page-link="tasks">View all →</button></div><div id="priorityTasks" class="empty">No tasks yet.</div></div>
+    <div class="panel"><div class="panel-head"><div><h3>System status</h3><p>What is live in this deployment.</p></div></div>
+      <div class="feature"><b>✳ AI engine</b><span id="statusAi">…</span></div>
+      <div class="feature"><b>⌗ Slack bot</b><span id="statusSlack">…</span></div>
+      <div class="feature"><b>◉ Your channels</b><span id="statusChannels">…</span></div></div>
+  </div>
+</section>
+
+<section id="assistant" class="page hidden"><div class="panel chat-panel"><div class="panel-head"><div><h3>KIRO Assistant</h3><p>Ask questions, plan work, and explore channel context.</p></div><span class="tag">CONTEXT AWARE</span></div>
+  <div class="chat-controls"><label>CHANNEL CONTEXT <select id="chatChannel" aria-label="Channel"></select></label><span id="modeLabel" class="mode">DEMO MODE</span></div>
+  <div id="chatLog" class="chat-log" aria-live="polite"></div>
+  <form id="chatForm" class="composer"><input id="chatInput" placeholder="Ask KIRO anything..." autocomplete="off" required maxlength="4000" aria-label="Message"><button id="chatSend">Send ↗</button></form>
+  <small class="hint">KIRO answers from this channel's saved memory only, and never claims external actions are complete.</small></div></section>
+
+<section id="tasks" class="page hidden"><div class="panel"><div class="panel-head"><div><h3>Tasks &amp; tracking</h3><p>Assign ownership and keep blockers visible.</p></div></div>
+  <form id="taskForm" class="task-form"><select id="taskChannel" aria-label="Channel"></select><input id="taskTitle" placeholder="What needs to get done?" required maxlength="240" aria-label="Task title"><input id="taskOwner" placeholder="Owner (e.g. Sam)" maxlength="120" aria-label="Owner"><input id="taskDue" type="date" aria-label="Due date"><button>Add task +</button></form>
+  <div id="taskList" class="task-list"></div></div></section>
+
+<section id="memory" class="page hidden"><div class="panel"><div class="panel-head"><div><h3>Channel memory</h3><p>Save durable facts and decisions scoped to one channel.</p></div></div>
+  <form id="memoryForm" class="memory-form"><select id="memChannel" aria-label="Channel"></select><textarea id="memoryFact" placeholder="Example: The launch review is every Friday at 10 AM." required maxlength="1000" aria-label="Fact"></textarea><button>Save memory +</button></form>
+  <div id="memoryList" class="memory-list"></div></div></section>
+
+<section id="reports" class="page hidden"><div class="panel"><div class="panel-head"><div><h3>Weekly channel summary</h3><p>Generate a draft from the channel's conversation history.</p></div></div>
+  <div class="report-controls"><select id="reportChannel" aria-label="Channel"></select><button id="makeReport">Generate summary ↗</button></div>
+  <article id="reportOutput" class="report-output">Your summary will appear here. Start by chatting with KIRO in a channel.</article></div></section>
+
+<section id="admin" class="page hidden">
+  <div class="panel"><div class="panel-head"><div><h3>Channels</h3><p>Create channels, manage members, and link a Slack channel so the bot can answer there.</p></div></div>
+    <form id="channelForm" class="inline-form"><input id="newChannel" placeholder="#new-channel" required maxlength="80" aria-label="New channel name"><button>Create channel +</button></form>
+    <div id="adminChannels" class="task-list"></div></div>
+  <div class="grid2 gap-top">
+    <div class="panel"><div class="panel-head"><div><h3 id="membersTitle">Members</h3><p>Pick a channel above with “Members”.</p></div></div>
+      <form id="memberForm" class="inline-form hidden"><input id="memberEmail" type="email" placeholder="user@company.com" required aria-label="Member email"><button>Add member +</button></form>
+      <div id="memberList"></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>Users</h3><p>Create accounts for your team.</p></div></div>
+      <form id="userForm" class="user-form"><input id="uName" placeholder="Name" required maxlength="120" aria-label="Name"><input id="uEmail" type="email" placeholder="Email" required aria-label="Email"><input id="uPass" type="password" placeholder="Password (8+)" minlength="8" required aria-label="Password"><select id="uRole" aria-label="Role"><option value="member">Member</option><option value="admin">Admin</option></select><button>Create user +</button></form>
+      <div id="userList"></div></div>
+  </div>
+</section>
+<footer>KIRO AI <span>•</span> Built for clearer teamwork <span class="foot-right">VERSION 2.0</span></footer>
+</main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>

@@ -1,0 +1,33 @@
+# Render Blueprint: New > Blueprint > connect your GitHub repo.
+services:
+  - type: web
+    name: kiro-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: KIRO_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENABLE_DEMO
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kiro-db
+          property: connectionString
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DAILY_LLM_CAP
+        value: "50"
+      - key: SLACK_SIGNING_SECRET
+        sync: false
+      - key: SLACK_BOT_TOKEN
+        sync: false
+databases:
+  - name: kiro-db
+    plan: free
